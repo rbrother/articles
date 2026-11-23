@@ -1,11 +1,40 @@
-# CH4 Anharmonic Vibrations project and leaving the academic world
+# CH4 Anharmonic Vibrations project and moving to industry
 
-After the successful drevelopment of [Infia spectrum analysis program](/post/infia) at Helsinki Universty Physical Chemistry laboratory in 1996-1999, professor Halonen suggested return to the theoretical work on Methane (CH4) anharmonous vibrational model. [LINK BACK FROM INFIA ARTICLE TO HERE].
+After the successful development of [Infia spectrum analysis program](/post/infia) at Helsinki University Physical Chemistry laboratory in 1996-1998, professor Halonen suggested to return to the theoretical work on Methane (CH4) anharmonous vibrational model development.
 
-At this point
+While the earlier [Arsine vibrations software project](/post/death-by-fortran-common-block) had come to dead end, this time the prospects looked much more promising:
 
-Bologna  visit (photos. Time?)
+1. Instead of being thrown to molecular quantum mechanical calculations with very few relevant courses studied, this time I had completed all major courses in quantum chemistry.
+1. Instead of debug some old obscure 10 000 line Fortran 66 codes, this time I was planning to develop my own clean SW with [Mathematica](https://en.wikipedia.org/wiki/Wolfram_Mathematica), a powerful [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language))-like symbolic programming language.
+1. Instead of our professor Lauri Halonen being on a sabbatical at USA, he would be available for guidance at Helsinki
 
+The work was to be done in co-operation and with additional guidance from professor [**Raffaele Guido Della Valle**](https://scholar.google.com/citations?user=Mo6RK44AAAAJ&hl=en) and researcher [**Elisabetta Venuti**](https://www.unibo.it/sitoweb/elisabetta.venuti/en) from University of Bologna, Italy. So I traveled for one month to Bologna in September 1998 to spend with them and plan for the project. Some [photos from the trip](https://photos.app.goo.gl/vZALiirVS5pqNZvt7).
+
+![Raffaelle, Elisabetta and Robert in Italy](raffaelle-elisabetta-robert.jpg)
+
+<small>Raffaelle, Elisabetta and myself in Bologna in 1998</small>
+
+## Symmetry to the rescue
+
+During the fall and winter, I proceeded in the development of the CH4 vibrational model development and programming with Mathematica. For a molecular vibrational quantum mechanical model, the vibrational potential energy is typically modeled as a *Taylor polynomial expansion* in its internal coordinates. The aim is then to determine parameters of this model from experimental data so we get description of internal forces in the molecule in any configuration. 
+
+Methane CH4 has five atoms each one having three coordinates (x,y,z) giving total 15 coordinates or *degrees of freedom*. From these we can separate 3 degrees of freedom for the translation of the total molecule and 3 degrees of freedom for rotation, leaving 9 degrees of freedom for internal vibrations. This was still considered *a lot* for general vibrational analysis because the number of terms in the potential energy Taylor expansion grows very rapidly as a function of the coordinates and polynomial order. 
+
+*Variation method* is used to solve the vibrational quantum mechanical problem. The method requires *diagonalization* of square matrix which has size equal to the number of terms in the potential-energy expansion. The computational complexity of such diagonalization grows to the third power O(N^3) as function of the matrix size. Therefore the increasing of number of degrees of freedom quickly makes a the general vibrational problem too slow to solve even on a supercomputer.
+
+But Methane is not any random five-atom molecule: it is highly *symmetric* and this symmetry allows simplifications in its vibrational analysis. It belongs to *tetrahedral point group* because the hydrogen-atoms occupy vertices of regular tetrahedron. From symmetry analysis of the molecule, it turns out that the 9 vibrational degrees of freedom lead into only four types of vibrations with different symmetries: symmetric stretching with "A1" symmetry, double degenerate bending with "E" symmetry, Triply degenerate asymmetric stretching with "T2" symmetry and Triply degenerate asymmetric bending with "T2" symmetry. 
+
+It turns out, that the symmetry allows us to separately calculate the vibratinal problem for each symmetry species since the matrix elements coupling different symmetry species will necessarily become zero. This allows us instead of diagonalizing one huge matrix to diagonalize multiple smaller matrices, reducing the computation significantly. This freed computational capacity can then be used to include more higher-order potential-energy terms in the Taylor expansions than we could in non-symmetric calculation, leading into more accurate model.
+
+## Hunting for a false bug
+
+Mathematica was very useful tool for the task, since it excels in handling of large symbolic formulas in addition to numerical calculations. Making Taylor expansions with hundrets of terms and transforming between internal coordinates to symmetry coordinates happend with ease. 
+
+
+
+
+Confirming validity of symmetric code by making corresponding non-symmetric calculation and validating same results.
+Did not correspond and Lauri kept saying that there must be bug in my code, many long weeks I was debugging my code, verifying and double-checking everything, simplifying and simplifying the comparison.
 
 ----------
 
@@ -37,13 +66,6 @@ Tried something simpler: synthesis of DCCBr and more measurements. Setting out v
 
 
 
-
-
-...
-
-Bologna 
-
-...
 
 
 
