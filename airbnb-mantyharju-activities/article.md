@@ -16,6 +16,8 @@ Mäntyharju town is located about 10 min driving distance from the cottage. It h
 * **Tokmanni department store** has selection of hardware, electronics, clothes, kitchenware, toys, etc. Address: Keskustie 18, Mäntyharju.
 * **Pizzeria Dada** is restaurant with Pizza and Kebab, at address: Asematie 1, Mäntyharju
 
+More services in [Mäntyharju Service Catalogue](https://www.mantyharju.fi/wp-content/uploads/2026/04/palveluhakemisto-2026-web.pdf)
+
 ## Weather
 
 Finland has high variation of seasons and you the clothing and available activities depend strongly on the time of year.
